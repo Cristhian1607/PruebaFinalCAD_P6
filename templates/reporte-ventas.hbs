@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      color: #1f2937;
+      padding: 10px 20px;
+    }
+    .header-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #0f4c81;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-title h1 {
+      font-size: 18px;
+      color: #0f4c81;
+    }
+    .brand-title p {
+      font-size: 10px;
+      color: #6b7280;
+    }
+    .meta {
+      text-align: right;
+      font-size: 10px;
+      color: #374151;
+    }
+    .summary-bar {
+      background: #f3f4f6;
+      border-left: 4px solid #0f4c81;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      font-size: 10.5px;
+    }
+    .category-section {
+      margin-bottom: 18px;
+      page-break-inside: avoid;
+    }
+    .category-header {
+      background: #0f4c81;
+      color: #ffffff;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      border-radius: 3px 3px 0 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 4px;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 5px 7px;
+      text-align: left;
+    }
+    th {
+      background: #e5e7eb;
+      font-weight: 600;
+      font-size: 10px;
+      color: #111827;
+    }
+    td.num, th.num {
+      text-align: right;
+    }
+    tr:nth-child(even) {
+      background: #f9fafb;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-size: 9.5px;
+      font-weight: 600;
+    }
+    .badge-alta {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .badge-baja {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+  </style>
+</head>
+<body>
+  <div class="header-box">
+    <div class="brand">
+      <svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="40" height="40" rx="8" fill="#0f4c81"/>
+        <path d="M10 28 L18 12 L24 22 L30 14" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="30" cy="14" r="2.5" fill="#38bdf8"/>
+      </svg>
+      <div class="brand-title">
+        <h1>Adventure Works Cycles</h1>
+        <p>Reporte de Ventas por Producto y Categoría</p>
+      </div>
+    </div>
+    <div class="meta">
+      <div><strong>Fecha de generación:</strong> {{fechaActual}}</div>
+      <div><strong>Rango consultado:</strong> {{fechaInicio}} al {{fechaFin}}</div>
+    </div>
+  </div>
+
+  <div class="summary-bar">
+    <strong>Resumen del período:</strong> {{totalCategorias}} categorías | {{totalProductos}} productos |
+    <strong>Unidades totales:</strong> {{totalUnidades}} |
+    <strong>Monto total vendido:</strong> ${{totalGeneral}}
+  </div>
+
+  {{#each categorias}}
+  <div class="category-section">
+    <div class="category-header">
+      <span>Categoría: {{categoria}}</span>
+      <span>Subtotal: ${{subtotalFormateado}}</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 34%;">Producto</th>
+          <th class="num" style="width: 14%;">Cant. Vendida</th>
+          <th class="num" style="width: 18%;">Monto Total</th>
+          <th class="num" style="width: 17%;">Precio Prom./Unid.</th>
+          <th style="width: 17%; text-align: center;">Clasificación</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each productos}}
+        <tr>
+          <td>{{producto}}</td>
+          <td class="num">{{cantidadFormateada}}</td>
+          <td class="num">${{montoFormateado}}</td>
+          <td class="num">${{precioPromedioFormateado}}</td>
+          <td style="text-align: center;">
+            <span class="badge {{#if esAltaVenta}}badge-alta{{else}}badge-baja{{/if}}">
+              {{clasificacion}}
+            </span>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+  {{/each}}
+</body>
+</html>
